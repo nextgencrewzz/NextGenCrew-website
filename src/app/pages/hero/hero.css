@@ -1,0 +1,123 @@
+/* Container */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000; /* Fallback */
+}
+
+.hero-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6; /* Slightly dimmed for text contrast */
+}
+
+/* Enhanced Overlay: Darker at bottom to make buttons pop */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.85));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding: 0 20px;
+}
+
+/* Badge with subtle glow */
+.badge {
+  background: rgba(240,177,0,0.1);
+  border: 1px solid rgba(240,177,0,0.4);
+  padding: 10px 24px;
+  border-radius: 50px;
+  color: #f0b100;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+/* Massive, Authoritative Title */
+.hero-title {
+  font-size: clamp(40px, 8vw, 100px); /* Responsive sizing */
+  font-weight: 900;
+  margin-top: 25px;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+/* Yellow Gradient for the "CREW" part */
+.gradient-text {
+  background: linear-gradient(180deg, #f0b100 0%, #ffcc33 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle with better spacing */
+.subtitle {
+  margin: 25px auto;
+  font-size: clamp(16px, 2vw, 22px);
+  max-width: 700px;
+  line-height: 1.6;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.subtitle strong {
+  color: white;
+  font-weight: 600;
+}
+
+/* Premium Buttons */
+.primary-btn {
+  background: #f0b100;
+  color: #000;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 100px;
+  font-weight: 700;
+  transition: 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(240, 177, 0, 0.3);
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(240, 177, 0, 0.5);
+}
+
+.outline-btn {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 15px 40px;
+  border-radius: 100px;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.outline-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* Mobile Fixes */
+@media (max-width: 768px) {
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .primary-btn, .outline-btn {
+    width: 100%;
+    margin: 0;
+  }
+}

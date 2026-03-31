@@ -1,0 +1,44 @@
+<header class="main-header" [class.scrolled]="isScrolled">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <!-- Logo -->
+    <div class="logo">
+      <img src="/assets/images/logo.png" width="5%" alt="Company Logo" style=" border-radius: 20px;">
+      NEXTGEN<span>CREW</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-links d-none d-lg-flex">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Packages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Right Section -->
+    <div class="d-flex align-items-center gap-3">
+
+      <!-- Theme Toggle -->
+      <!-- <button class="theme-toggle" (click)="toggleTheme()">
+        {{ isDark ? '☀️' : '🌙' }}
+      </button> -->
+
+      <!-- Mobile Menu -->
+      <button class="mobile-toggle d-lg-none" (click)="toggleMenu()">
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" *ngIf="isMenuOpen">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Packages</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>

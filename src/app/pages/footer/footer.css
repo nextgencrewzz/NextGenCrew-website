@@ -1,0 +1,136 @@
+/* --- PREMIUM UNIFIED FOOTER --- */
+.footer {
+    position: relative;
+    padding: 120px 0 60px;
+    background-color: #050505; /* Deep Black Base */
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Reusing your Gold Mesh/Amber Gradient for visual flow */
+.footer .gold-mesh-gradient {
+    position: absolute;
+    top: -50%; /* Adjusted start for footer flow */
+    left: 0; width: 100%; height: 200%;
+    background: radial-gradient(circle at 50% 50%, 
+                #8b6508 0%, /* Burnt Gold / Deep Amber */
+                #5c4305 40%, 
+                #050505 100%);
+    opacity: 0.6; /* Slightly softer for footer overlay */
+    z-index: 0;
+}
+
+/* Film Grain Texture */
+.footer .texture-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- FOOTER CONTENT (Glassmorphism Integrated) --- */
+.footer-container {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-brand h4 {
+    color: #f0b100;
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* --- FOOTER LINKS & ELEMENTS --- */
+.footer-title {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    color: #f0b100;
+    padding-left: 8px; /* Classic Interaction */
+}
+
+/* --- BOTTOM BAR & DIVIDER --- */
+.footer-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(240, 177, 0, 0.1), transparent);
+    margin: 70px 0 40px;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+/* --- INTERACTIVE: Back to Top (Modern UI) --- */
+.back-to-top-wrap {
+    position: absolute;
+    top: -25px; /* Floats over the divider */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.back-to-top {
+    width: 50px; height: 50px;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(240, 177, 0, 0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #f0b100;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.back-to-top:hover {
+    background: #f0b100;
+    color: #000;
+    transform: scale(1.1) translateY(-5px);
+    border-color: #f0b100;
+}
+
+/* Social Icons Enhancement */
+.social-link i {
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-link:hover i {
+    transform: scale(1.1) translateY(-3px);
+}

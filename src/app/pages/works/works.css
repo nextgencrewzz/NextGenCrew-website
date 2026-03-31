@@ -1,0 +1,157 @@
+.work-section {
+  padding: 120px 0;
+  background: #050505;
+}
+
+.work-card {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 12; /* Modern Portrait/TikTok style or use 16/10 for Landscape */
+  overflow: hidden;
+}
+
+.work-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+/* --- OVERLAY STYLES --- */
+.work-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.8) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  opacity: 1; /* Always visible for accessibility */
+  transition: all 0.4s ease;
+}
+
+.work-content {
+  transform: translateY(20px);
+  transition: transform 0.5s ease;
+  width: 100%;
+}
+
+.work-category {
+  color: #f0b100;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: rgba(240, 177, 0, 0.1);
+  padding: 5px 12px;
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.work-card h4 {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+/* Play Icon Appearance */
+.work-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 70px;
+  height: 70px;
+  background: #f0b100;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: #000;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- HOVER EFFECTS --- */
+.work-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(240, 177, 0, 0.4);
+}
+
+.work-card:hover .work-video {
+  transform: scale(1.1);
+}
+
+.work-card:hover .work-content {
+  transform: translateY(0);
+}
+
+.work-card:hover .work-play-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.work-video-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Modal Background */
+.video-modal {
+  display: none; 
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Close Button */
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-close:hover { color: #bbb; }
+
+/* Video Wrapper */
+.modal-content-wrapper {
+  width: 90%;
+  max-width: 1000px;
+}
+
+#modalVideo {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(64, 31, 31, 0.5);
+}
+
+/* Add pointer cursor to cards to show they are clickable */
+.work-card { cursor: pointer; }

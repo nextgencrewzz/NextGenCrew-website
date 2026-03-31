@@ -1,0 +1,130 @@
+<section id="work" class="work-section">
+  <div class="container">
+
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="premium-badge">OUR PORTFOLIO</span>
+      <h2 class="display-title">Visual <span>Showcase</span></h2>
+    </div>
+
+    <div class="row g-4 mt-2">
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up">
+        <div class="work-card">
+          <div class="work-video-wrap">
+            <video #workVideo src="assets/videos/work1.mp4" type="video/mp4" class="work-video" autoplay muted loop playsinline>
+            </video>
+            <div class="work-overlay">
+              <div class="work-content">
+                <span class="work-category">Cinematic Edit</span>
+                <h4>The Urban Narrative</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="work-card">
+          <div class="work-video-wrap">
+            <video #workVideo src="assets/videos/work2.mov" type="video/mp4" class="work-video" autoplay muted loop playsinline>
+            </video>
+            <div class="work-overlay">
+              <div class="work-content">
+                <span class="work-category">Brand Motion</span>
+                <h4>Technical Mastery</h4>
+                <div class="work-play-icon">
+                  <i class="bi bi-play-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="work-card">
+          <div class="work-video-wrap">
+            <video #workVideo src="assets/videos/work3.mov" type="video/mp4" class="work-video" autoplay muted loop playsinline poster="assets/work3-thumb.jpg">
+            </video>
+            <div class="work-overlay">
+              <div class="work-content">
+                <span class="work-category">Social Strategy</span>
+                <h4>NextGen Campaigns</h4>
+                <div class="work-play-icon">
+                  <i class="bi bi-play-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  window.addEventListener('load', () => {
+    const allVideos = document.querySelectorAll('.work-video');
+    
+    allVideos.forEach(video => {
+      video.muted = true;  // Force Mute
+      video.defaultMuted = true;
+      
+      // Attempt to play after forcing mute (prevents browser blocks)
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log("Autoplay was prevented, retrying...");
+        });
+      }
+    });
+  });
+
+  window.addEventListener('load', () => {
+  const allVideos = document.querySelectorAll('.work-video');
+  const modal = document.getElementById('videoModal');
+  const modalVideo = document.getElementById('modalVideo');
+  const closeBtn = document.querySelector('.modal-close');
+
+  // 1. Existing Autoplay Logic
+  allVideos.forEach(video => {
+    video.muted = true;
+    video.play().catch(err => console.log("Autoplay blocked"));
+
+    // 2. Click Logic: Open Modal
+    video.closest('.work-card').addEventListener('click', function() {
+      const source = video.querySelector('source').src;
+      
+      modalVideo.src = source; // Set the source
+      modalVideo.muted = false; // Enable audio for popup
+      modal.style.display = "flex"; // Show modal
+      modalVideo.play();
+    });
+  });
+
+  // 3. Close Logic
+  const closeModal = () => {
+    modal.style.display = "none";
+    modalVideo.pause();
+    modalVideo.src = ""; // Stop loading the video
+  };
+
+  closeBtn.onclick = closeModal;
+  
+  // Close if clicking outside the video
+  window.onclick = (event) => {
+    if (event.target == modal) closeModal();
+  };
+});
+</script>
+
+<div id="videoModal" class="video-modal">
+  <span class="modal-close">&times;</span>
+  <div class="modal-content-wrapper">
+    <video id="modalVideo" controls>
+      <source src="" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<section id="contact" class="contact-section">
+  <div class="strengths-video-wrapper">
+    <video autoplay muted loop playsinline class="strengths-video-bg">
+      <source src="assets/videos/bgvideo.mp4" type="video/mp4" />
+    </video>
+    <div class="strengths-vignette"></div>
+  </div>
+    <div class="gold-mesh-gradient"></div>
+    <div class="texture-overlay"></div>
+
+    <div class="container position-relative z-2">
+        
+        <div class="text-center mb-5" data-aos="fade-down">
+            <span class="premium-badge">Connect</span>
+            <h2 class="services-main-title">Ready for the <span>NextGen?</span></h2>
+        </div>
+
+        <div class="contact-bento">
+            
+            <div class="bento-item contact-main-card" data-aos="fade-right">
+                <div class="modern-icon-box">
+                    <i class="bi bi-chat-left-dots-fill"></i>
+                </div>
+                <span class="contact-label">The Central Hub</span>
+                <h3 class="fw-bold text-white mb-4" style="font-size: 2.5rem;">Have a project in mind? <br>Let’s talk.</h3>
+                <p class="text-white-50 mb-5">Our team is ready to transform your ideas into cinematic reality. Reach out through any of these channels.</p>
+                
+                <div class="social-dock">
+                    <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/nextgen.crew_?utm_source=qr&igsh=MWN3NWcwam84Ym85aw==" class="social-link"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="bento-item" data-aos="fade-left">
+                <span class="contact-label">Official Mail</span>
+                <a href="mailto:nextgencrewstudio@gmail.com" class="contact-value">
+                    nextgencrewstudio@gmail.com
+                </a>
+                <p class="mt-3 text-white-50 small">We usually respond within 24 hours.</p>
+            </div>
+
+            <div class="bento-item" data-aos="fade-left" data-aos-delay="100">
+                <div style="margin-bottom: 30px;">
+                    <span class="contact-label">Direct Line</span>
+                    <a href="tel:+919345236750" class="contact-value">+91 93452 36750</a>
+                </div>
+                <div>
+                    <span class="contact-label">Base Studio</span>
+                    <p class="contact-value" style="font-size: 1.4rem;">Coimbatore, Tamil Nadu</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll('.bento-item').forEach(item => {
+        item.addEventListener('mousemove', e => {
+            const rect = item.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            item.style.setProperty('--x', x + '%');
+            item.style.setProperty('--y', y + '%');
+        });
+    });
+</script>
